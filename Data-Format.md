@@ -42,7 +42,8 @@ The altitudes go in pairs. For even `i`, if `Mask[i] & DOUBLE_LEVEL != 0`, then 
 
 Meta format:
   - bits 0-1: delta mask (?)
-  - bits 2-5: terrain type
+  - bit 2: object shadow flag (?)
+  - bits 3-5: terrain type
   - bit 6: double level flag
   - bit 7: shadow flag
 
