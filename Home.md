@@ -1,4 +1,4 @@
 Welcome to the vange-rs wiki!
 
 Contents:
-- [Data Format](data-format.md)
+- [Data Format](https://github.com/kvark/vange-rs/wiki/Data-Format)
