@@ -38,6 +38,14 @@ Each texel has 2 associated values:
 | `[i32; 0x200]` | Huffman tree for the meta stream |
 | `blob` | Compressed binary blob accessed using the offsets/sizes given per height line. Each line decompresses 0x800 altitudes first, and then 0x800 meta markers. |
 
+The altitudes go in pairs. For even `i`, if `Mask[i] & DOUBLE_LEVEL != 0`, then `Altitude[i]` is the low level altitude for both `i` and `i+1` texels, and `Altitude[i+1]` is the high level altitude shared for both texels. Otherwise, altitudes for `i` and `i+1` are independent.
+
+Meta format:
+  - bits 0-1: delta mask (?)
+  - bits 2-5: terrain type
+  - bit 6: double level flag
+  - bit 7: shadow flag
+
 ### PAL
 This file contains the color palette for a level. Note: main worlds use multiple palettes depending on the bunch, so the level's associated palette only makes sense for the offshore worlds.
 
