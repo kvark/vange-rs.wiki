@@ -48,6 +48,18 @@ Polygon format:
 | `[u8; 3]` | middle point |
 | `[(u32, u32), num_corners]` | vertex and normal indices per corner |
 
+### A3D
+
+Animated 3D model.
+
+| Type | Description |
+| ---- | ----------- |
+| `u32` | model count (`num_models`) |
+| `[u32; 3]` | body bounds (X,Y,Z) (what units?) |
+| `u32` | body maximum radius (units?) |
+| `(u32, u32)` | body color offset and shift |
+| `[C3D; num_models]` | models |
+
 ### M3D
 
 The vehicles ("mechoes") format, containing multiple meshes (for the body and wheels) as well as some meta-data.
@@ -91,15 +103,3 @@ Slot format:
 | `[u32; 3]` | R? |
 | C3D | slot physical bound |
 | `u32` | location angle |
-
-### A3D
-
-Animated 3D model.
-
-| Type | Description |
-| ---- | ----------- |
-| `u32` | model count (`num_models`) |
-| `[u32; 3]` | body bounds (X,Y,Z) (what units?) |
-| `u32` | body maximum radius (units?) |
-| `(u32, u32)` | body color offset and shift |
-| `[C3D; num_models]` | models |
