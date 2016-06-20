@@ -31,7 +31,7 @@ Wheel format:
 | `u32` | width? |
 | `u32` | radius? |
 | `u32` | bound index? |
-| `Option`<C3D> | wheel model, only provided if steering != 0 |
+| `Option<C3D>` | wheel model, only provided if steering != 0 |
 
 Debris format:
 
@@ -47,3 +47,15 @@ Slot format:
 | `[u32; 3]` | R? |
 | C3Dvar | debris bound? |
 | `u32` | location angle |
+
+### A3D
+
+Animated 3D model.
+
+| Type | Description |
+| ---- | ----------- |
+| `u32` | model count (`num_models`) |
+| `[u32; 3]` | body bounds (X,Y,Z) (what units?) |
+| `u32` | body maximum radius (units?) |
+| `(u32, u32)` | body color offset and shift |
+| `[C3D; num_models]` | models |
