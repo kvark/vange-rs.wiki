@@ -1,3 +1,5 @@
+This document describes the model formats used in the original Vangers game. Note: the data is *not* distributed freely. Please buy the game on [GoG](https://www.gog.com/game/vangers) or [Steam](http://store.steampowered.com/app/264080/) to work with it.
+
 ### C3D
 
 This is a basic 3D mesh format.
