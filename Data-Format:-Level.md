@@ -40,7 +40,7 @@ Each texel has 2 associated values:
 
 Meta format:
   - bits 0-1: levels delta, interleaved (`DELTA_MASK`)
-  - bit 2: ?
+  - bit 2: object shadow flag? This shadow occluder is assumed to be placed at 50 height
   - bits 3-5: terrain type
   - bit 6: double level flag (`DOUBLE_LEVEL`)
   - bit 7: shadow flag
