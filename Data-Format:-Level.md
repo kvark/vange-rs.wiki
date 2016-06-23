@@ -1,4 +1,4 @@
-This document describes the level data formats used in the original Vangers game. Note: the data is *not* distributed freely. Please buy the game on [GoG](https://www.gog.com/game/vangers) or [Steam](http://store.steampowered.com/app/264080/) to work with it.
+This document describes the level data formats used in the original Vangers game.
 ```rust
 struct LevelConfig {
     width: Power,
