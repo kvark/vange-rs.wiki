@@ -47,9 +47,11 @@ Meta format:
 
 #### Interleaved data for double levels
 If `Mask[i] & DOUBLE_LEVEL != 0` then:
-  - `Altitude[i & !1]` is the lower level height (ground level)
-  - `Altitude[i | 1]` is the higher level height (upper level)
-  - `((Mask[i & !1] & DELTA_MASK) << 2 + Mask[i|1]) << 3` is the delta between levels (?)
+  - `0 .. Altitude[i & !1]` is below the ground level
+  - `Altitude[i & !1] .. Altitude[i & !1] + Delta` is the empty space underground
+    - `Delta = ((Mask[i & !1] & DELTA_MASK) << 2 + Mask[i|1]) << 3`
+  - `Altitude[i & !1] + Delta .. Altitude[i | 1]` is inside the upper level
+  - `Altitude[i | 1] ..` is above the ground
 
 else:
   - `Altitude[i]` is the height of the single ground level
