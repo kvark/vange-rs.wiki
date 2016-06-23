@@ -27,7 +27,7 @@ let net_size = 1 << (level.width + level.height - 2 * level.geo);
 ### VMC
 This file contains the level geometry.
 Each texel has 2 associated values:
-  - altitude (float): how high the texel is above the ground level
+  - altitude (uint): how high the texel is above the ground level. Scale?
   - meta (uint): encoding shadow/double-level flags and the terrain type
 
 | Type | Description |
@@ -38,14 +38,21 @@ Each texel has 2 associated values:
 | `[i32; 0x200]` | Huffman tree for the meta stream |
 | `blob` | Compressed binary blob accessed using the offsets/sizes given per height line. Each line decompresses 0x800 altitudes first, and then 0x800 meta markers. |
 
-The altitudes go in pairs. For even `i`, if `Mask[i] & DOUBLE_LEVEL != 0`, then `Altitude[i]` is the low level altitude for both `i` and `i+1` texels, and `Altitude[i+1]` is the high level altitude shared for both texels. Otherwise, altitudes for `i` and `i+1` are independent.
-
 Meta format:
-  - bits 0-1: delta mask (?)
-  - bit 2: object shadow flag (?)
+  - bits 0-1: levels delta, interleaved (`DELTA_MASK`)
+  - bit 2: ?
   - bits 3-5: terrain type
-  - bit 6: double level flag
+  - bit 6: double level flag (`DOUBLE_LEVEL`)
   - bit 7: shadow flag
+
+#### Interleaved data for double levels
+If `Mask[i] & DOUBLE_LEVEL != 0` then:
+  - `Altitude[i & !1]` is the lower level height (ground level)
+  - `Altitude[i | 1]` is the higher level height (upper level)
+  - `((Mask[i & !1] & DELTA_MASK) << 2 + Mask[i|1]) << 3` is the delta between levels (?)
+
+else:
+  - `Altitude[i]` is the height of the single ground level
 
 ### PAL
 This file contains the color palette for a level. Note: main worlds use multiple palettes depending on the bunch, so the level's associated palette only makes sense for the offshore worlds.
