@@ -1,6 +1,6 @@
 Welcome to the vange-rs wiki!
 
-Note: the game data is *not* distributed freely. You need to buy the game on [GoG](https://www.gog.com/game/vangers) or [Steam](http://store.steampowered.com/app/264080/) to work with it.
+Note: the game data is *not* distributed freely. Buy the game on [GoG](https://www.gog.com/game/vangers) or [Steam](http://store.steampowered.com/app/264080/) to work with it.
 
 Contents:
 - Data Formats:
