@@ -56,6 +56,12 @@ If `Mask[i] & DOUBLE_LEVEL != 0` then:
 else:
   - `Altitude[i]` is the height of the single ground level
 
+#### Terrain type and texel color
+Each level supports up to 8 different terrain types with different characteristics. File `world.ini` of the corresponding level contains info for each terrain type, such as: used range from the `.pal` file (color palette), shadow offset for coloring shadowed texels, color animation, etc. Factors that affect the final color of a texel are as follows:
+  - altitude of the texel
+  - color animation properties (if any)
+  - whether texel is shadowed or not
+
 ### PAL
 This file contains the color palette for a level. Note: main worlds use multiple palettes depending on the bunch, so the level's associated palette only makes sense for the offshore worlds.
 
