@@ -67,4 +67,6 @@ This file contains the color palette for a level. Note: main worlds use multiple
 
 | Type | Description |
 | ---- | ----------- |
-| `[[u8; 3]; 0x100]` | RGB components of 256 palette colors |
+| `[[u8; 3]; 0x100]` | RGB* components of 256 palette colors |
+
+Note that stored components need to be multiplied by 4 before written to the framebuffer.
