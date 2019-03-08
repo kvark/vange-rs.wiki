@@ -1,0 +1,70 @@
+Here is a brief comparison of the rendering ideas for efficient visualization of Vangers worlds in today's hardware realities.
+
+## Original row fill
+
+The game used a double-layer modification of the [painters algorithm](https://en.wikipedia.org/wiki/Painter%27s_algorithm) on the row by row basis. It scanned each line of the level within the visible range, elevated it to the needed height, projected to the screen, and wrote the appropriate color. Closer rows would overwrite the further ones.
+
+![](https://www.rockpapershotgun.com/images/15/jan/vangers_6.jpg)
+
+Issues:
+- heavy on CPU and RAM usage
+- can't sustain 4K screens today
+- limited to narrow angles
+
+Improvement vectors:
+- [ ] multi-threading
+
+## Point cloud
+
+Done long time ago by https://github.com/stalkerg. Render each level texel as either a point or a vertical line on GPU. Supports dynamic modification. Could also be approached by turning a line into a box, which will make it even heavier.
+
+(missing image)
+
+Issues:
+- inefficiently uses GPU pixel shaders and the rasterizer: hardware does shading in 2x2 quads anyway, so we end up with at least 5 shader executions per texel (1 for the vertex, 4 for the pixel quad).
+- limited to narrow angles
+
+Improvement vectors:
+- [ ] carefully cull the visible portion of the level on CPU
+
+## Ray tracing
+
+Implemented in vange-rs: draws one big primitive on screen and computes the color of each pixel by tracing a ray from the camera to the nearest intersection with the ground. Done fully on GPU, supports dynamic level modifications. Allows adding native shadows and water reflections within the same shader.
+
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road12-ray-trace.png)
+
+Issues:
+- heavy on GPU for using loops in shaders with lots of texture fetches
+- precision artifacts at steep angles, difficult to handle underground consistently
+
+Improvement vectors:
+- [x] accelerating structure with maximum mipmaps
+
+## Tessellation
+
+Also implemented in vange-rs: draws the level as a series of smaller patches, each getting tessellated by the hardware according to how it's seen by the camera. Done fully on GPU, supports dynamic level modifications.
+
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road13-tessellate.png)
+
+Issues:
+- tessellation support is limited (Metal has a different API for it)
+- artifacts in places where the double layer splits or merges
+
+## Polygonalization in Unity
+
+Implemented in XXX (where?). There is a plugin to import the level to Unity as a terrain object. It is rendered in polygons.
+
+(missing image)
+
+Issues:
+- locked to Unity
+- no dynamic level modification
+- no underground
+
+## Modernized row fill
+
+Not implemented anywhere. Basically, replicate the original row filling algorithm with compute shaders. Operates with high parallelism on GPU. Supports dynamic level modification.
+
+Issues:
+- compute shader support can be tricky, will be solved by https://github.com/kvark/vange-rs/issues/72
+- also limited to narrow angles
