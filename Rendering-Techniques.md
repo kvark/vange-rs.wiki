@@ -1,5 +1,8 @@
 Here is a brief comparison of the rendering ideas for efficient visualization of Vangers worlds in today's hardware realities.
 
+Relevant reading:
+  - [Ray Tracing Gems](https://link.springer.com/content/pdf/10.1007%2F978-1-4842-4427-2.pdf)
+
 ## Original row fill
 
 The game used a double-layer modification of the [painters algorithm](https://en.wikipedia.org/wiki/Painter%27s_algorithm) on the row by row basis. It scanned each line of the level within the visible range, elevated it to the needed height, projected to the screen, and wrote the appropriate color. Closer rows would overwrite the further ones.
