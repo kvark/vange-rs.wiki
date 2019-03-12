@@ -61,10 +61,19 @@ Issues:
 - no dynamic level modification
 - no underground
 
-## Modernized row fill
+## Compute-based row fill
 
 Not implemented anywhere. Basically, replicate the original row filling algorithm with compute shaders. Operates with high parallelism on GPU. Supports dynamic level modification.
 
 Issues:
 - compute shader support can be tricky, will be solved by https://github.com/kvark/vange-rs/issues/72
+- synchronizing access to same pixels by multiple threads
+- also limited to narrow angles
+
+## ROV-based row fill
+
+Not implemented anywhere. [Raster Ordered Views](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/rasterizer-order-views) establish strong ordering on the access to a resource. This could be solving one of the issues in compute-based fill, if we re-implement them in pixel shaders that don't write any pixels.
+
+Issues:
+- ROV support is not portable yet - https://github.com/KhronosGroup/Vulkan-Ecosystem/issues/27
 - also limited to narrow angles
