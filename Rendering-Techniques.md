@@ -30,6 +30,19 @@ Issues:
 Improvement vectors:
 - [ ] carefully cull the visible portion of the level on CPU
 
+## Sliced render
+
+Render each slice as a plane, discarding the texels that don't belong to actual terrain. We render from top to bottom with enabled depth test+write. Currently heavily bound on pixel shader executions, could be improved by taking a bounding mesh of the terrain and preparing Z accordingly.
+
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road17-slice-render.png)
+
+Issues:
+- too many pixels to process: we need to fetch the surface info for all texels in each slice in order to even figure out if anything needs to be drawn.
+- somewhat limited to narrow angles
+
+Improvement vectors:
+- [ ] better terrain bounding volume to prepare Z
+
 ## Ray tracing
 
 Implemented in vange-rs: draws one big primitive on screen and computes the color of each pixel by tracing a ray from the camera to the nearest intersection with the ground. Done fully on GPU, supports dynamic level modifications. Allows adding native shadows and water reflections within the same shader.
