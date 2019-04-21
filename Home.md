@@ -4,6 +4,6 @@ Note: the game data is *not* distributed freely. Buy the game on [GoG](https://w
 
 Contents:
 - Data Formats:
-  - [Levels](https://github.com/kvark/vange-rs/wiki/Data-Format:-Level)
-  - [Models](https://github.com/kvark/vange-rs/wiki/Data-Format:-Model)
-  - [Simulation](https://github.com/kvark/vange-rs/wiki/Data-Format:-Simulation)
+  - [Levels](https://github.com/kvark/vange-rs/wiki/Level-Data-Format)
+  - [Models](https://github.com/kvark/vange-rs/wiki/Model-Data-Format)
+  - [Simulation](https://github.com/kvark/vange-rs/wiki/Simulation-Data-Format)
