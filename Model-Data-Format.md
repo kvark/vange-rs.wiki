@@ -22,6 +22,7 @@ This is a basic 3D mesh format.
 | `vertices` | `[Vertex; num_vertices]` | Vertex array. |
 | `normals` | `[Normal; num_normals]` | Normal array. |
 | `variable_polygons / polygons` | `[Polygon; num_polygons]` | Polygon array. |
+| `poly_ind` | `[[i32; num_polygons]; 3]` | Arrays of polygon indices for sorting. Never used. Filled with 0 values in original models. |
 
 Vertex format:
 
