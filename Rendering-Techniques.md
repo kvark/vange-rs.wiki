@@ -32,7 +32,7 @@ Improvement vectors:
 
 ## Sliced render
 
-Render each slice as a plane, discarding the texels that don't belong to actual terrain. We render from top to bottom with enabled depth test+write. Currently heavily bound on pixel shader executions, could be improved by taking a bounding mesh of the terrain and preparing Z accordingly.
+Implemented here: renders each slice as a plane, discarding the texels that don't belong to actual terrain. We render from top to bottom with enabled depth test+write. Currently heavily bound on pixel shader executions, could be improved by taking a bounding mesh of the terrain and preparing Z accordingly.
 
 ![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road17-slice-render.png)
 
@@ -45,7 +45,7 @@ Improvement vectors:
 
 ## Ray tracing
 
-Implemented in vange-rs: draws one big primitive on screen and computes the color of each pixel by tracing a ray from the camera to the nearest intersection with the ground. Done fully on GPU, supports dynamic level modifications. Allows adding native shadows and water reflections within the same shader.
+Implemented here: draws one big primitive on screen and computes the color of each pixel by tracing a ray from the camera to the nearest intersection with the ground. Done fully on GPU, supports dynamic level modifications. Allows adding native shadows and water reflections within the same shader.
 
 ![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road12-ray-trace.png)
 
@@ -58,7 +58,7 @@ Improvement vectors:
 
 ## Tessellation
 
-Also implemented in vange-rs: draws the level as a series of smaller patches, each getting tessellated by the hardware according to how it's seen by the camera. Done fully on GPU, supports dynamic level modifications.
+Also implemented here: draws the level as a series of smaller patches, each getting tessellated by the hardware according to how it's seen by the camera. Done fully on GPU, supports dynamic level modifications.
 
 ![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road13-tessellate.png)
 
@@ -79,17 +79,12 @@ Issues:
 
 ## Compute-based row fill
 
-Not implemented anywhere. Basically, replicate the original row filling algorithm with compute shaders. Operates with high parallelism on GPU. Supports dynamic level modification.
+Implemented here. Basically, replicate the original row filling algorithm with compute shaders. Operates with high parallelism on GPU. Supports dynamic level modification.
+
+Relies on some way of ordering voxels. Could be done with [Raster Ordered Views](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/rasterizer-order-views) or hackier with atomic operations on `u32` values that contain the depth in the higher bits and the material type in the lower ones. This is the current approach here.
+
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road18-compute-scatter.png)
 
 Issues:
-- compute shader support can be tricky, will be solved by https://github.com/kvark/vange-rs/issues/72
 - synchronizing access to same pixels by multiple threads
-- also limited to narrow angles
-
-## ROV-based row fill
-
-Not implemented anywhere. [Raster Ordered Views](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/rasterizer-order-views) establish strong ordering on the access to a resource. This could be solving one of the issues in compute-based fill, if we re-implement them in pixel shaders that don't write any pixels.
-
-Issues:
-- ROV support is not portable yet - https://github.com/KhronosGroup/Vulkan-Ecosystem/issues/27
 - also limited to narrow angles
