@@ -68,9 +68,9 @@ Issues:
 
 ## Polygonalization in Unity
 
-Implemented in XXX (where?). There is a plugin to import the level to Unity as a terrain object. It is rendered in polygons.
+Implemented by "Andrey M". There is a plugin to import the level to Unity as a terrain object. It is rendered in polygons.
 
-(missing image)
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Other1-unity-fostral.jpg)
 
 Issues:
 - locked to Unity
