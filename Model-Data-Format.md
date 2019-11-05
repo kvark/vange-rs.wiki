@@ -15,7 +15,7 @@ This is a basic 3D mesh format.
 | `xmin, ymin, zmin` | `[i32; 3]` | Minimum bound of coordinates. Never used. |
 | `x_off, y_off, z_off` | `[i32; 3]` | For weapons — position of attachment point. For wheels — position of wheel in main model. For debris — position relative to mechos after explosion, but all original debris don't use this feature (value 0,0,0). Value is 0,0,0 in all other original models. |
 | `rmax` | `i32` | Maximum radius. |
-| `phi, psi, tetta` | `[i32; 3]` | Must always be equal to 83. The game checks if those variables are equal to 83 and never uses them. |
+| `phi, psi, tetta` | `[i32; 3]` | Must be 83,83,83. The game checks whether those variables are equal to 83 and never uses them. |
 | `volume` | `f64` | Volume. Affects many calculations. Must be positive. |
 | `rcm` | `[f64; 3]` | Never used. |
 | `J` | `[f64; 9]` | Inertia tensor. Affects many calculations. |
@@ -37,7 +37,7 @@ Normal format:
 | Source variable(s) | Type | Description |
 | :---: | :---: | :--- |
 | `x, y, z` | `[i8; 3]` | Normal vector. Scaled to length 123. |
-| `n_power` | `u8` | Never used. Values are 0-8 in original models. |
+| `n_power` | `u8` | Never used. Value is 0-8 in original models. |
 | `sort_info` | `Option<i32>` | Never used. Value is 0 in original models. Doesn't exist in normals of polygons. |
 
 Polygon format:
@@ -79,8 +79,8 @@ The vehicles ("mechoses") format, containing multiple meshes (for the body and w
 | `wheels` | `[Wheel, num_wheels]` | Wheels. |
 | `debris, bound_debris` | `[Debris, num_debris]` | Debris models. |
 | `bound` | `C3D` | Physical bound. |
-| `slots_existence` | `i32` | Bitmask. Only rightmost 3 bits are important. Each bit corresponds to weapon slot from right to left. Example: rightmost bits are "001". In this case weapon 1 exists, weapons 2 and 3 does not exist. |
-| `R_slots, location_angle_of_slots` | `Option<[Slot; MAX_SLOTS]>` | Slots data, where MAX_SLOTS = 3. Exists only when slots_existence is not 0. |
+| `slots_existence` | `i32` | Bitmask. Only rightmost 3 bits are important. Each bit corresponds to weapon slot from right to left. Example: rightmost bits are "001". In this case weapon 1 exists, weapons 2 and 3 do not exist. |
+| `R_slots, location_angle_of_slots` | `Option<[Slot; MAX_SLOTS]>` | Slots data, where `MAX_SLOTS = 3`. Exists only when `slots_existence` is not 0. |
 
 Wheel format:
 
@@ -90,7 +90,7 @@ Wheel format:
 | `r` | `[f64; 3]` | Position of wheel in main model. |
 | `width` | `i32` | Wheel width. `max x - min x` |
 | `radius` | `i32` | Wheel height divided by 2. `(max y - min y) / 2` |
-| `bound_index` | `i32` | Never used. 0 in original models. |
+| `bound_index` | `i32` | Never used. Value is 0 in original models. |
 | `model` | `Option<C3D>` | Wheel model. Exists only when steer is not 0. |
 
 Debris format:
@@ -105,5 +105,5 @@ Slot format:
 | Source variable(s) | Type | Description |
 | :---: | :---: | :--- |
 | `R_slots` | `[i32; 3]` | Location of slot. |
-| `location_angle_of_slots` | `i32` | Rotation angle by y-axis in special unit of measurement. `angle in radians * 2048/Pi` |
+| `location_angle_of_slots` | `i32` | Rotation angle by y-axis in special unit of measurement. `angle in radians * 2048 / Pi` |
 
