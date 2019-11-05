@@ -4,7 +4,7 @@ This document describes the world simulation data formats used in the original V
 
 `Parser` class constructor defined in [src/3d/3dgraph.cpp](https://github.com/KranX/Vangers/blob/master/src/3d/3dgraph.cpp) is responsible for opening all .prm/.lst files.
 
-If first byte of the file is NULL, the file will be parsed as compressed and encrypted one.
+If first byte of a file is NULL, the file will be parsed as compressed and encrypted one.
 
 There are 2 parsing methods which are used to process .prm/.lst.
 
@@ -18,9 +18,9 @@ Member functions of `Parser` class defined in [src/3d/3dgraph.cpp](https://githu
 
 Comments are not supported.
 
-File consists of keys and values.
+A file consists of keys and values.
 
-The game searches for the key, processes one or more values after the key, then searches for the next key. Everything that doesn't match the next key is ignored.
+The game searches for a key, processes one or more values after the key, then searches for the next key. Everything that doesn't match the next key is ignored.
 
 The game accesses each key one by one. Order is important.
 
@@ -28,7 +28,7 @@ There are 3 value types: integer(`get_int()`), double(`get_double()`) and string
 
 Integer and double values must be separated from other elements by any whitespace characters as determined by [`isspace()`](https://en.cppreference.com/w/c/string/byte/isspace), string — by [`iswspace()`](https://en.cppreference.com/w/c/string/wide/iswspace).
 
-If string value contains spaces or tabs it must be enclosed in double quotes.
+If string value contains spaces or tabs, it must be enclosed in double quotes.
 
 Files parsed:
 * jungle.lst
@@ -50,7 +50,7 @@ Set of any characters (even newlines and non-printable characters) enclosed in d
 
 Continuous set of characters which doesn't contain double quotes, spaces, commas, tabs, comments and newlines is an "atom".
 
-For example, each letter is separate "atom": `"a"b/**/c,d f`.
+For example, each letter is a separate "atom": `"a"b/**/c,d f`.
 
 The game accesses each "atom" one by one. Order is important.
 
