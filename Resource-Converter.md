@@ -15,7 +15,7 @@ You can change the OBJ files using popular mesh editors, save them, and even man
 cargo run --bin convert -- my_dir/model.ron game/resource/m3d/items/i21-new.m3d
 ```
 
-<img alt="modified model" src="etc/shots/Road14-import-model.png" width="50%">
+![model import](images/converter-import-model.png)
 
 #### Level(INI+VMC/VMP) <-> PNG+RON
 ```bash
@@ -36,7 +36,7 @@ You can change the images in a photo editor, and then we can import it as a non-
 cargo run --bin convert -- my_dir/fostral.ron game/thechain/fostral/output.vmp
 ```
 
-<img alt="modified level" src="etc/shots/Road15-import-level.png" width="50%">
+![model level](images/converter-import-level.png)
 
 Note: one can easily turn a non-compressed level file (VMP) into a pseudo-compressed one (VMC) by prepending the unzipped `etc/vmc-header.zip` file.
 

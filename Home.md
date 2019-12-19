@@ -7,3 +7,5 @@ Contents:
   - [Levels](https://github.com/kvark/vange-rs/wiki/Level-Data-Format)
   - [Models](https://github.com/kvark/vange-rs/wiki/Model-Data-Format)
   - [Simulation](https://github.com/kvark/vange-rs/wiki/Simulation-Data-Format)
+
+![logo](images/logo.png)
