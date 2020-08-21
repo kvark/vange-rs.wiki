@@ -17,7 +17,17 @@ cargo run --bin convert -- my_dir/model.ron game/resource/m3d/items/i21-new.m3d
 
 ![model import](images/converter-import-model.png)
 
-#### Level(INI+VMC/VMP) <-> PNG+RON
+#### Animated model (A3D) <-> OBJ+RON
+```bash
+cargo run --bin convert -- game/resource/m3d/animated/a1.a3d my_dir/animodel.ron
+```
+Each mesh in the animated series is saved separately.
+
+```bash
+cargo run --bin convert -- my_dir/animodel.ron game/resource/m3d/animated/a1-new.a3d
+```
+
+#### Level (INI+VMC/VMP) <-> PNG+RON
 ```bash
 cargo run --bin convert -- game/thechain/fostral/world.ini my_dir/fostral.ron
 ```
