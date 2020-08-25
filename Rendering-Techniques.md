@@ -88,3 +88,12 @@ Relies on some way of ordering voxels. Could be done with [Raster Ordered Views]
 Issues:
 - synchronizing access to same pixels by multiple threads
 - also limited to narrow angles
+
+## Bar painting
+
+Implemented here. We are drawing each terrain point in the visible area as a bar. In fact, as 2 bars, or 10 quads in total, per point, to account for the lower and higher levels. Supports dynamic level modification.
+
+![](https://github.com/kvark/vange-rs/raw/master/etc/shots/Road19-paint-render.png)
+
+Issues:
+- stresses GPU quite a bit
