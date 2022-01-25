@@ -7,7 +7,7 @@ Relevant reading:
 
 The game used a double-layer modification of the [painters algorithm](https://en.wikipedia.org/wiki/Painter%27s_algorithm) on the row by row basis. It scanned each line of the level within the visible range, elevated it to the needed height, projected to the screen, and wrote the appropriate color. Closer rows would overwrite the further ones.
 
-![](https://www.rockpapershotgun.com/images/15/jan/vangers_6.jpg)
+![](images/original.jpg)
 
 Issues:
 - heavy on CPU and RAM usage
@@ -21,7 +21,7 @@ Improvement vectors:
 
 Done long time ago by https://github.com/stalkerg. Render each level texel as either a point or a vertical line on GPU. Supports dynamic modification. Could also be approached by turning a line into a box, which will make it even heavier.
 
-(missing image)
+![](images/stalker-color.png)
 
 Issues:
 - inefficiently uses GPU pixel shaders and the rasterizer: hardware does shading in 2x2 quads anyway, so we end up with at least 5 shader executions per texel (1 for the vertex, 4 for the pixel quad).
