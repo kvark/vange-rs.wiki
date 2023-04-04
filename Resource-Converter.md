@@ -50,6 +50,12 @@ cargo run --bin convert -- my_dir/fostral.ron game/thechain/fostral/output.vmp
 
 Note: one can easily turn a non-compressed level file (VMP) into a pseudo-compressed one (VMC) by prepending the unzipped `etc/vmc-header.zip` file.
 
+#### Level (INI+VMC/VMP) <-> OBJ
+```bash
+cargo run --release --bin convert -- /x/games/Vangers\ RU/game/thechain/fostral/world.ini tmp/fostral.obj
+```
+(this may take a while, release is strongly preferred)
+
 #### PAL <-> PNG
 
 Palette files are really simple one-dimensional arrays of 256 colors. They ca be converted to PNG with the following command:
